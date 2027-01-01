@@ -1,4 +1,4 @@
-# Unreleased
+# 0.8.1
 
 - Remove the `typeguard` dependency, which was not used.
 - Fix the type hints for `fields` and `separators` in `render_json`, and for `render_html` and `render_view` without parentheses.
