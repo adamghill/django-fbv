@@ -3,13 +3,13 @@ from tests.utils import assert_response
 from fbv.views import redirect_view
 
 
-def test_redirect_view_not_permanent(request):
-    response = redirect_view(request, pattern_name="test_decorator", permanent=False)
+def test_redirect_view_not_permanent(rf):
+    response = redirect_view(rf.get("/"), pattern_name="test_decorator", permanent=False)
     assert_response(response, status_code=302)
 
 
-def test_redirect_view_permanent(request):
-    response = redirect_view(request, pattern_name="test_decorator", permanent=True)
+def test_redirect_view_permanent(rf):
+    response = redirect_view(rf.get("/"), pattern_name="test_decorator", permanent=True)
     assert_response(response, status_code=301)
 
 

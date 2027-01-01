@@ -19,7 +19,7 @@ DEFAULT_JSON_SEPARATORS = (", ", ": ")
 MINIFIED_JSON_SEPARATORS = (",", ":")
 
 
-def render_html(template_name: str | None = None) -> Callable:
+def render_html(template_name: str | Callable | None = None) -> Callable:
     """
     Decorator for function-based views that renders the passed-in template
     with the returned dictionary.
@@ -41,7 +41,7 @@ def render_html(template_name: str | None = None) -> Callable:
     return render_view(template_name=template_name, content_type=None)
 
 
-def render_view(template_name: str | None = None, content_type: str | None = None) -> Callable:
+def render_view(template_name: str | Callable | None = None, content_type: str | None = None) -> Callable:
     """
     Decorator for function-based views that renders the passed-in template
     with the returned dictionary.
@@ -64,9 +64,8 @@ def render_view(template_name: str | None = None, content_type: str | None = Non
 
     # Handle the case when the decorator is used without parentheses
     if callable(template_name):
-        func = template_name
-        template_name = None
-        return render_view()(func)
+        decorated: Callable = render_view()(template_name)
+        return decorated
 
     def decorator(func):
         @wraps(func)
@@ -103,7 +102,7 @@ def render_view(template_name: str | None = None, content_type: str | None = Non
     return decorator
 
 
-def _convert_serialized_model(data: dict, fields: tuple[str] | None = None) -> dict:
+def _convert_serialized_model(data: dict, fields: tuple[str, ...] | None = None) -> dict:
     """
     Converts the Django model dictionary that gets serialized into something
     more reasonable for external use.
@@ -125,8 +124,8 @@ def _convert_serialized_model(data: dict, fields: tuple[str] | None = None) -> d
 def render_json(
     func=None,
     *,
-    fields: tuple[str] | None = None,
-    separators: tuple[str] | None = None,
+    fields: tuple[str, ...] | None = None,
+    separators: tuple[str, str] | None = None,
     item_separator: str | None = None,
     key_separator: str | None = None,
 ):

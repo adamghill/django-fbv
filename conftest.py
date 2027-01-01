@@ -1,9 +1,12 @@
 from pathlib import Path
 
+import pytest
 from django import setup as django_setup
 from django.conf import settings
 
 
+# Last, so that typeguard starts before `fbv` is imported
+@pytest.hookimpl(trylast=True)
 def pytest_configure():
     databases = {
         "default": {
