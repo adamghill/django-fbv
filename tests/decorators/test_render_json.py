@@ -44,7 +44,7 @@ def test_render_json_dictionary(request):
 
 
 def test_render_json_dictionary_fields(request):
-    @render_json(fields=("test"))
+    @render_json(fields=("test",))
     def _(*args):
         return {"test": 123}
 

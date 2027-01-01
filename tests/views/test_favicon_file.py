@@ -14,9 +14,6 @@ def test(client):
     assert len(content) > 0
 
 
-def test_missing(request):
-    request.method = "GET"
-    request.META = {}
-
+def test_missing(rf):
     with pytest.raises(FileNotFoundError):
-        favicon_file(request, "bad-file-path")
+        favicon_file(rf.get("/"), "bad-file-path")

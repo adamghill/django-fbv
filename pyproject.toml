@@ -36,6 +36,7 @@ dev = [
     "pytest < 9",
     "pytest-django >= 0",
     "pytest-cov >= 0",
+    "typeguard >= 4",
     "mypy >= 0",
     "sphinx-autobuild >= 2021.3.14",
     "coverage[toml] >= 6",
@@ -123,7 +124,8 @@ ban-relative-imports = "all"
 "tests/**/*" = ["PLR2004", "S101", "TID252", "ARG001"]
 
 [tool.pytest.ini_options]
-addopts = "--quiet --failed-first -p no:warnings --reuse-db --no-migrations -m \"not slow\""
+# typeguard checks the types of every call in the tests. It isn't a dependency of the package.
+addopts = "--quiet --failed-first -p no:warnings --reuse-db --no-migrations -m \"not slow\" --typeguard-packages=fbv"
 testpaths = [
     "tests"
 ]
