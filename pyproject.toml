@@ -29,7 +29,6 @@ classifiers = [
 ]
 dependencies = [
     "django > 2.2.0",
-    "typeguard >= 2",
 ]
 
 [dependency-groups]
