@@ -1,3 +1,7 @@
+# Unreleased
+
+- Remove the `typeguard` dependency, which was not used.
+
 # 0.8.0
 
 - Handle nested view files under a `views` folder for derived templates for `render_html`.
